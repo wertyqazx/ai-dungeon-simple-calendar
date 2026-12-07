@@ -26,7 +26,7 @@ Save the scripts and start a new adventure. The [standalone edition](standalone/
 
 ## Commands
 
-Enter commands as **Story** actions.
+Enter commands in **Story**, **Do**, or **Say**. Type the command directly, for example `:skip 3 days`.
 
 | Command | Description |
 | --- | --- |

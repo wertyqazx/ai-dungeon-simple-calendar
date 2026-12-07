@@ -339,7 +339,7 @@ function WorldCalendar(hook, inputText) {
       "Set Hemisphere to North or South. Set Seasons to false to turn off season tracking.",
       "Example: Date: 29 February 2000 AE",
       "You can use a multi-word era name. If you omit the era, the current era is kept.",
-      "Enter calendar commands as Story actions. Type :help for examples.",
+      "Enter calendar commands as Story, Do, or Say actions. Type :help for examples.",
       "Normal story actions leave the date unchanged.",
       ...(clock.lastCardEditError ? [`Last edit error: ${clock.lastCardEditError}`] : [])
     ].join("\n");
@@ -402,11 +402,13 @@ function WorldCalendar(hook, inputText) {
   };
 
   const unwrapCommand = (source) => {
-    const lines = source.split("\n").map((line) => line.trim()).filter(Boolean);
-    const candidate = (lines[lines.length - 1] || "")
-      .replace(/^>\s*you\b/i, "").trim()
-      .replace(/^(?:say|try\s+to|attempt\s+to|do)\s+/i, "").trim()
-      .replace(/^["'“”]+/, "").replace(/["'“”]+[.!?]?$/, "").trim();
+    const lines = source.trimEnd().split("\n");
+    const candidate = lines[lines.length - 1].trim()
+      .replace(/^>\s*/, "")
+      .replace(/^You\s+/i, "")
+      .replace(/^(?:say\b,?\s*|(?:try\s+to|attempt\s+to|do)\s+)/i, "")
+      .replace(/^["'“”‘’]+\s*/, "")
+      .replace(/[\s.!?"'“”‘’]+$/, "");
     const match = candidate.match(/^[:/](date|calendar|time|help|skip|yes|no|undo)\b([\s\S]*)$/i);
     return match ? { name: match[1].toLowerCase(), args: match[2].trim() } : null;
   };
@@ -604,7 +606,7 @@ function WorldCalendar(hook, inputText) {
   const helpText = () => [
     ">>> Simple Calendar Commands",
     "",
-    "Enter commands as Story actions.",
+    "Enter commands as Story, Do, or Say actions.",
     ":skip 3 days — advance the date",
     ":skip 1 year 2 months 3 days — combine units",
     ":skip night — advance to the next morning",
