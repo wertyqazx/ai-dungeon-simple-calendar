@@ -51,15 +51,17 @@ Before starting a new adventure, edit the `WorldCalendarSettings` object at the 
 globalThis.WorldCalendarSettings = {
   START_DATE: { year: 2000, month: 1, day: 1 },
   ERA: "AD",
-  CALENDAR_CARD_TITLE: "World Calendar",
+  CALENDAR_CARD_TITLE: "Simple Calendar",
   MAX_SKIP_YEARS: 1000,
   AUTO_SKIP_LIMIT_DAYS: 7
 };
 ```
 
-In an adventure, open the `World Calendar` Story Card and edit the `Date:` line in its Entry to change the date or era. For example, `Date: 25 November 2026 AE` or `Date: 25 November 2026 Age of Stars`. To change just the era, keep the day, month and year unchanged and replace the era name. If you omit the era (e.g. `Date: 2026-11-25`), the current era is preserved. Era names are labels and do not change calendar arithmetic. The season is calculated automatically.
+In an adventure, open the `Simple Calendar` Story Card in the `Calendar` category and edit the `Date:` line in its Entry to change the date or era. For example, `Date: 25 November 2026 AE` or `Date: 25 November 2026 Age of Stars`. To change just the era, keep the day, month and year unchanged and replace the era name. If you omit the era (e.g. `Date: 2026-11-25`), the current era is preserved. Era names are labels and do not change calendar arithmetic. The season is calculated automatically.
 
 Edit the card's Description to change `Enabled` or `Auto-Skip Limit`.
+
+Existing `World Calendar` cards move to `Calendar` and become `Simple Calendar` on the next turn, with their dates and settings preserved.
 
 ### Optional scripts in the bundled edition
 
