@@ -30,7 +30,7 @@ Enter commands as **Story** actions.
 
 | Command | Description |
 | --- | --- |
-| `:date` | Display the current date and season. |
+| `:date` | Display the current date and the season when enabled. |
 | `:skip night` | Advance to the next morning. |
 | `:skip 5 days` | Advance five days. |
 | `:skip 2 weeks` | Advance two weeks. |
@@ -60,6 +60,8 @@ globalThis.WorldCalendarSettings = {
 In an adventure, open the `Simple Calendar` Story Card in the `Calendar` category and edit the `Date:` line in its Entry to change the date or era. For example, `Date: 25 November 2026 AE` or `Date: 25 November 2026 Age of Stars`. To change just the era, keep the day, month and year unchanged and replace the era name. If you omit the era (e.g. `Date: 2026-11-25`), the current era is preserved. Era names are labels and do not change calendar arithmetic. The season is calculated automatically.
 
 Edit the card's Description to change `Enabled` or `Auto-Skip Limit`.
+
+Set `Hemisphere: South` in the Description to use Southern Hemisphere seasons. The default is `Hemisphere: North`. Set `Seasons: false` to omit the season from the card Entry, `:date`, and the calendar context sent to the AI. Set `Seasons: true` to restore seasons for the selected hemisphere.
 
 Existing `World Calendar` cards move to `Calendar` and become `Simple Calendar` on the next turn, with their dates and settings preserved.
 
