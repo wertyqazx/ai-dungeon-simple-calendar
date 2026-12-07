@@ -39,7 +39,7 @@ Enter commands in **Story**, **Do**, or **Say**. Type the command directly, for 
 | `:skip 1 year 2 months 3 days` | Combine units. |
 | `:yes` / `:no` | Confirm or cancel a pending skip. |
 | `:undo` | Revert the latest skip within three actions. |
-| `:help` | Show command help. |
+| `:calendar help` | Show command help. |
 
 Skips of seven days or fewer execute immediately by default. Longer skips require confirmation.
 

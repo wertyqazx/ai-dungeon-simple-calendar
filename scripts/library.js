@@ -9123,7 +9123,7 @@ function WorldCalendar(hook, inputText) {
       "Set Hemisphere to North or South. Set Seasons to false to turn off season tracking.",
       "Example: Date: 29 February 2000 AE",
       "You can use a multi-word era name. If you omit the era, the current era is kept.",
-      "Enter calendar commands as Story, Do, or Say actions. Type :help for examples.",
+      "Enter calendar commands as Story, Do, or Say actions. Type :calendar help for examples.",
       "Normal story actions leave the date unchanged.",
       ...(clock.lastCardEditError ? [`Last edit error: ${clock.lastCardEditError}`] : [])
     ].join("\n");
@@ -9193,7 +9193,7 @@ function WorldCalendar(hook, inputText) {
       .replace(/^(?:say\b,?\s*|(?:try\s+to|attempt\s+to|do)\s+)/i, "")
       .replace(/^["'“”‘’]+\s*/, "")
       .replace(/[\s.!?"'“”‘’]+$/, "");
-    const match = candidate.match(/^[:/](date|calendar|time|help|skip|yes|no|undo)\b([\s\S]*)$/i);
+    const match = candidate.match(/^[:/](date|calendar|time|skip|yes|no|undo)\b([\s\S]*)$/i);
     return match ? { name: match[1].toLowerCase(), args: match[2].trim() } : null;
   };
 
@@ -9365,13 +9365,11 @@ function WorldCalendar(hook, inputText) {
         clock.journal.pop();
         return respond("message", `>>> Undo Complete\nDate restored: ${fromDate} → ${formatDate(clock.absoluteDay)}`);
       }
-      case "help":
-        return respond("help");
       case "time":
+      case "calendar":
         if (/^(?:help|commands?)$/i.test(command.args)) return respond("help");
         return respond("date");
       case "date":
-      case "calendar":
         return respond("date");
       case "skip": {
         const request = prepareSkip(command);
@@ -9395,6 +9393,7 @@ function WorldCalendar(hook, inputText) {
     ":skip 1 year 2 months 3 days — combine units",
     ":skip night — advance to the next morning",
     ":date — show the current date and the season when enabled",
+    ":calendar help — show this guide",
     `To edit the date or era, change the Date line in the ${cardTitle} Story Card Entry.`,
     "Example: Date: 29 February 2000 AE (omit the era to keep the current one).",
     `In the ${cardTitle} Story Card Description, set Hemisphere: South for the Southern Hemisphere (default: North).`,
@@ -9446,7 +9445,7 @@ function WorldCalendar(hook, inputText) {
         output = helpText();
         break;
       case "error":
-        output = `>>> Calendar Command Error\n${active.message}\nType :help for examples.`;
+        output = `>>> Calendar Command Error\n${active.message}\nType :calendar help for examples.`;
         break;
       case "skip": {
         const atNight = active.skipStyle === "night";
