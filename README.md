@@ -8,22 +8,21 @@ A lightweight edition of [World Calendar](https://github.com/wertyqazx/ai-dungeo
 - Time skips in days, weeks, months, and years, including combined durations.
 - Overnight transitions, confirmation for long skips, and undo.
 - Manual date and era editing, plus configurable start date and auto-skip limit.
-- Optional Inner Self v1.0.2 and Auto-Cards v1.1.3, both disabled by default.
 
 Unlike World Calendar, Simple Calendar does not track weather, locations, travel, holidays, or scheduled events. Ordinary story actions do not advance the calendar automatically.
 
 ## Installation
 
-Open your scenario's scripting editor in AI Dungeon and paste each file from the [scripts/](scripts/) folder into its corresponding tab:
+Open your scenario's scripting editor in AI Dungeon. Choose one edition and paste its four files into the corresponding tabs.
 
-| File | Script tab |
-| --- | --- |
-| [`library.js`](scripts/library.js) | Library |
-| [`input.js`](scripts/input.js) | Input |
-| [`context.js`](scripts/context.js) | Context |
-| [`output.js`](scripts/output.js) | Output |
+| Script tab | Simple Calendar only | Simple Calendar with Inner Self and Auto-Cards |
+| --- | --- | --- |
+| Library | [`library.js`](standalone/library.js) | [`library.js`](scripts/library.js) |
+| Input | [`input.js`](standalone/input.js) | [`input.js`](scripts/input.js) |
+| Context | [`context.js`](standalone/context.js) | [`context.js`](scripts/context.js) |
+| Output | [`output.js`](standalone/output.js) | [`output.js`](scripts/output.js) |
 
-Save the scripts and start a new adventure. This edition already includes Inner Self and Auto-Cards; do not install separate copies on top of the bundled scripts.
+Save the scripts and start a new adventure. The [standalone edition](standalone/) only creates the calendar Story Card. The [bundled edition](scripts/) includes Inner Self v1.0.2 and Auto-Cards v1.1.3, both disabled by default.
 
 ## Commands
 
@@ -46,7 +45,7 @@ Skips of seven days or fewer execute immediately by default. Longer skips requir
 
 ## Configuration
 
-Edit the `WorldCalendarSettings` object at the top of [`scripts/library.js`](scripts/library.js) before starting a new adventure:
+Before starting a new adventure, edit the `WorldCalendarSettings` object at the top of your edition's Library script.
 
 ```js
 globalThis.WorldCalendarSettings = {
@@ -62,7 +61,7 @@ In an adventure, open the `World Calendar` Story Card and edit the `Date:` line 
 
 Edit the card's Description to change `Enabled` or `Auto-Skip Limit`.
 
-### Optional scripts
+### Optional scripts in the bundled edition
 
 - **Inner Self:** open the `Configure Inner Self` Story Card and set `Enable Inner Self` to `true`.
 - **Auto-Cards:** open the `Edit to enable Auto-Cards` Story Card and set `Enable Auto-Cards` to `true`.
