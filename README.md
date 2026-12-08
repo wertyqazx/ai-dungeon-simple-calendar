@@ -53,9 +53,12 @@ globalThis.WorldCalendarSettings = {
   ERA: "AD",
   CALENDAR_CARD_TITLE: "Simple Calendar",
   MAX_SKIP_YEARS: 1000,
-  AUTO_SKIP_LIMIT_DAYS: 7
+  AUTO_SKIP_LIMIT_DAYS: 7,
+  SEASONS_ENABLED: true
 };
 ```
+
+Set `SEASONS_ENABLED: false` to disable seasons by default in new adventures and on cards that lack a valid `Seasons` setting. An explicit `Seasons: true` or `Seasons: false` in the card's Description overrides this default.
 
 In an adventure, open the `Simple Calendar` Story Card in the `Calendar` category and edit the `Date:` line in its Entry to change the date or era. For example, `Date: 25 November 2026 AE` or `Date: 25 November 2026 Age of Stars`. To change just the era, keep the day, month and year unchanged and replace the era name. If you omit the era (e.g. `Date: 2026-11-25`), the current era is preserved. Era names are labels and do not change calendar arithmetic. The season is calculated automatically.
 
